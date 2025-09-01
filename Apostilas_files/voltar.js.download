@@ -1,0 +1,16 @@
+$(function () {
+    const voltarConfig = window.voltarConfig || {};
+
+    $('.btn-voltar-principal').on('click', function (e) {
+        e.preventDefault();
+        const urlPortal = voltarConfig.urlPortalPHP;
+        const voltarPrincipal = voltarConfig.voltarPrincipal === true;
+
+        if (!voltarPrincipal || !urlPortal) {
+            history.go(-1);
+            return;
+        }
+
+        window.top.location.href = urlPortal;
+    })
+});

@@ -1,0 +1,2429 @@
+<!DOCTYPE html>
+<!-- saved from url=(0112)https://on1.fiap.com.br/programas/login/alunos_2004/apostilas_2007/default.asp?titulo_secao=Material%20de%20Aula -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+    <!-- Title -->
+    <title>Portal do Aluno - FIAP</title>
+
+    <!-- Charset -->
+    
+
+    <!-- Compatibility -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+
+    <!-- Viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+
+	
+
+    <!-- Base -->
+	<!--<base href="https://on1.fiap.com.br/programas/">--><base href=".">
+    <!-- Folhas de Estilo -->
+    <link href="./css(1)" rel="stylesheet">
+    <link href="./main.css" rel="stylesheet">
+
+    
+    <link href="./cssOn.css" rel="stylesheet">
+    
+
+    <!-- Old -->
+    <link href="./csssecaoaluno.css" rel="stylesheet">
+    <link href="./jquery-ui.min.css" rel="stylesheet">
+    <link href="./ionicons.min.css" rel="stylesheet">
+    <link href="./font-awesome.min.css" rel="stylesheet">
+
+    <!-- Robots -->
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Google Analytics -->
+    <script type="text/javascript" async="" src="./ga.js.download"></script><script type="text/javascript">
+        var _gaq = _gaq || [];
+        _gaq.push(['_setAccount', 'UA-1593570-17']);
+        _gaq.push(['_setDomainName', 'fiap.com.br']);
+        _gaq.push(['_trackPageview']);
+
+        (function() {
+          var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+          ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+          var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+        })();
+    </script>
+</head>
+<body>
+    
+
+	<div class="l-content" style="margin-top: 50px;">
+        <div class="l-content-wrapper">
+            
+				<a href="javascript:void(0);" onclick="voltar()" class="tooltips i-link-voltar btn-voltar-principal-top">
+					<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 38 28" class="link-voltar-icon">
+						<polygon points="14,28 15.5,27.5 3,15 38,15 38,13 3,13 15.5,0.5 14,0 0,14 "></polygon>
+					</svg>
+					<span>voltar</span>
+				</a>
+				<h2 class="i-header-title" style="margin-bottom:50px;">Material de Aula</h2>
+			
+
+<script src="./prototype.js.download" type="text/javascript"></script>
+
+<script>
+	String.prototype.replace2 = function (into, outo) {
+		return this.split(into).join(outo);
+	};
+
+	flx = function (url, post) {
+		if (url) stURL = url;
+
+		if (post) postData = post;
+
+		if (stURL.length > 0) {
+			var obAjax = 	new Ajax.Request(stURL,
+											{
+												method:'post',
+												postBody:postData,
+												onSuccess:function (obreq){
+													stIDObj = obreq.responseText.substring(0, obreq.responseText.indexOf('|'));
+													document.getElementById(stIDObj).innerHTML=(obreq.responseText.replace(stIDObj+'|',''));
+												},
+												onError:function (obreq){window.alert(obreq.responseText)}
+												});
+		};
+	};
+   
+	function fPasta(objImg,objImgPasta,div,ajax,ajaxPasta) {
+		
+		if( objImg.src.indexOf('mais.svg')>0 ){
+			objImg.src='./login/alunos_2004/apostilas_2007/menos.svg'
+			if (typeof(objImgPasta)=='object') objImgPasta.src='./login/alunos_2004/apostilas_2007/menos.svg'
+			document.getElementById(div).style.display='block';
+			if (ajax!='') {
+			   if(document.getElementById(div).getElementsByTagName('img').length==0){
+			       document.getElementById(div).innerHTML = '<div class="i-content-loading"><img src="/dist/desktop/svg/loading.svg"></div>'
+					flx('./login/alunos_2004/apostilas_2007/_arquivos.asp',ajax+'&local='+div);
+				}
+			}
+			if (ajaxPasta!='') {
+			   if(document.getElementById(div).getElementsByTagName('img').length==0){
+			       document.getElementById(div).innerHTML = '<div class="i-content-loading"><img src="/dist/desktop/svg/loading.svg"></div>'
+					flx('./login/alunos_2004/apostilas_2007/_arquivosPasta.asp',ajaxPasta+'&local='+div);
+				}
+			} 
+		}else{
+			objImg.src='./login/alunos_2004/apostilas_2007/mais.svg'
+			if (typeof(objImgPasta)=='object') objImgPasta.src='./login/alunos_2004/apostilas_2007/mais.svg'
+			document.getElementById(div).style.display='none';
+		}
+	}
+	
+	function fncAcessoAno(a) {
+		document.frmAcessoAno.ano.value=a;
+		document.frmAcessoAno.submit();
+	}
+
+	function fDownload(a,c) {
+		window.document.frm_download.a.value=a;
+		window.document.frm_download.c.value=c;
+		window.document.frm_download.submit();
+	}
+ 
+	function fAbas(obj,a) {
+		totalAbas = document.getElementById('trAbas').getElementsByTagName('a');
+
+		for (intTotal=0;intTotal<totalAbas.length;intTotal++) {
+			totalAbas[intTotal].className='i-content-btn';
+		}
+
+		obj.className='i-content-btn is-active';
+
+		
+		document.getElementById('apostila2025').style.display='none';
+			
+		document.getElementById('apostila2024').style.display='none';
+					
+		document.getElementById('apostila2023').style.display='none';
+					
+		document.getElementById('apostila2022').style.display='none';
+					
+
+		if (document.getElementById('apostila'+a).innerHTML=='') {
+			document.getElementById('apostila'+a).innerHTML = '<div class="i-content-loading"><img src="/dist/desktop/svg/loading.svg"></div>';
+			
+			flx('./login/alunos_2004/apostilas_2007/_estrutura.asp','ano='+a);
+		}
+
+		document.getElementById('apostila'+a).style.display='block';
+	} 
+
+	function fDownloadArquivo(a) {
+		var f = document.getElementById("frmDownload");
+		f.Apostila.value = a;
+		f.submit();
+	}
+</script>
+
+<div class="i-content">
+    <form action="https://on1.fiap.com.br/programas/login/alunos_2004/apostilas_2007/download.asp" name="frm_download" id="frm_download" method="post">
+	    <input type="hidden" name="a" id="a" value="473G4FBG550G330G341G2FDG51DG53FG484G341G2FDG572G495G583G550G53FG52EG484G4D9G484G451G30EG770G6A4G6C6G34">
+	    <input type="hidden" name="c" id="c" value="3BAG396G384G384G384G3F0G35">
+    </form>
+
+    <iframe src="./saved_resource.html" name="iFrameAcao" id="iFrameAcao" style="display:none;" width="0" height="0"></iframe>
+
+    <form name="frmDownload" id="frmDownload" method="post" action="https://on1.fiap.com.br/programas/login/alunos_2004/apostilas_2007/DownloadOutraExtensao.asp" target="iFrameAcao">
+	    <input type="hidden" name="Apostila" id="Apostila">
+    </form>
+
+    
+    <div class="i-content-group">
+        <form name="frmAcessoAno" method="post" action="https://on1.fiap.com.br/programas/login/alunos_2004/apostilas_2007/default.asp?titulo_secao=Apostilas">
+	        <input type="hidden" name="ano">
+        </form>
+
+        <div id="trAbas" class="i-content-group">
+	        <a class="i-content-btn is-active" onclick="javascript:fAbas(this,&#39;2025&#39;);">
+                2025
+	        </a>
+
+		        
+	                <a class="i-content-btn" onclick="javascript:fAbas(this,&#39;2024&#39;)">
+                        2024
+	                </a>
+				        
+	                <a class="i-content-btn" onclick="javascript:fAbas(this,&#39;2023&#39;)">
+                        2023
+	                </a>
+				        
+	                <a class="i-content-btn" onclick="javascript:fAbas(this,&#39;2022&#39;)">
+                        2022
+	                </a>
+				        
+        </div>
+    </div>
+    
+    <div class="i-content-group">
+	    <div id="apostila2025">
+	    <div id="curso2_2025">
+    		<span onclick="javascript:fPasta(this.getElementsByTagName(&#39;img&#39;)[0],&#39;&#39;,&#39;curso2_2025all&#39;,&#39;&#39;,&#39;&#39;)" class="i-apostilas-label">
+                <div class="i-apostilas-label-column">
+                    <img src="./menos.svg" width="9" height="9">
+                </div>
+                
+                <div class="i-apostilas-label-column">
+                    <span class="i-apostilas-label-highlight i-title-pink-on">
+                        Bacharelado em Sistemas de Informação (Noturno)
+                    </span>
+                </div>
+            </span>
+		
+			<div id="curso2_2025all">
+				
+        				<div id="curso2_2025turma4SIR_2025" class="i-apostilas-item i-lista-apostila-turma-on">
+					        <span onclick="javascript:fPasta(this.getElementsByTagName(&#39;img&#39;)[0],this.getElementsByTagName(&#39;img&#39;)[1],&#39;curso2_2025turma4SIR_2025all&#39;,&#39;&#39;,&#39;&#39;)" class="i-apostilas-label">
+                                <div class="i-apostilas-label-column">
+                                    <img src="./menos.svg" width="9" height="9">
+                                </div>
+                                
+                                <div class="i-apostilas-label-column">
+                                    <svg class="i-apostilas-label-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-folder"></use></svg>
+                                </div>
+                                
+                                <div class="i-apostilas-label-column">
+                                    <span class="i-apostilas-label-title">
+                                        4SIR
+                                    </span>
+                                </div>
+					        </span>
+					
+						    <div id="curso2_2025turma4SIR_2025all" style="display: block;">
+							
+    	    						<div id="curso2_2025turma4SIR_2025disciplina4392_2038" class="i-apostilas-item i-lista-apostila-turma-on">
+	    							    <span onclick="javascript:fPasta(this.getElementsByTagName(&#39;img&#39;)[0],this.getElementsByTagName(&#39;img&#39;)[1],&#39;curso2_2025turma4SIR_2025disciplina4392_2038all&#39;,&#39;intCurso=2&amp;intCursoAno=2025&amp;strTurma=4SIR&amp;intTurmaAno=2025&amp;intCodDisciplina=4392&amp;intCodProfessor=2038&amp;intAno=2025&#39;,&#39;&#39;)" class="i-apostilas-label">
+                                            <div class="i-apostilas-label-column">
+                                                <img src="./mais.svg" width="9" height="9">
+                                            </div>
+                                            
+                                            <div class="i-apostilas-label-column">
+                                                <svg class="i-apostilas-label-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-folder"></use></svg>
+                                            </div>
+                                                  
+                                            <div class="i-apostilas-label-column">                                      
+                                                <span class="i-apostilas-label-title">
+                                                    AI Engeneering, Cognitive and Semantic Computation &amp; IoT
+                                                </span>
+                                            
+                                                <span class="i-apostilas-label-subtitle i-text-on-white">
+                                                    Arnaldo Alves Viana Júnior
+                                                </span>
+                                            </div>
+	    							    </span>
+								
+								        <div id="curso2_2025turma4SIR_2025disciplina4392_2038all" style="display:none;" class="i-scroll-wrapper"></div>
+								
+							        </div>
+                                    
+    	    						<div id="curso2_2025turma4SIR_2025disciplina3289_1231" class="i-apostilas-item i-lista-apostila-turma-on">
+	    							    <span onclick="javascript:fPasta(this.getElementsByTagName(&#39;img&#39;)[0],this.getElementsByTagName(&#39;img&#39;)[1],&#39;curso2_2025turma4SIR_2025disciplina3289_1231all&#39;,&#39;intCurso=2&amp;intCursoAno=2025&amp;strTurma=4SIR&amp;intTurmaAno=2025&amp;intCodDisciplina=3289&amp;intCodProfessor=1231&amp;intAno=2025&#39;,&#39;&#39;)" class="i-apostilas-label">
+                                            <div class="i-apostilas-label-column">
+                                                <img src="./mais.svg" width="9" height="9">
+                                            </div>
+                                            
+                                            <div class="i-apostilas-label-column">
+                                                <svg class="i-apostilas-label-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-folder"></use></svg>
+                                            </div>
+                                                  
+                                            <div class="i-apostilas-label-column">                                      
+                                                <span class="i-apostilas-label-title">
+                                                    Análise de Negócios e Inteligência Empresarial
+                                                </span>
+                                            
+                                                <span class="i-apostilas-label-subtitle i-text-on-white">
+                                                    Adriane Paulieli Colossetti
+                                                </span>
+                                            </div>
+	    							    </span>
+								
+								        <div id="curso2_2025turma4SIR_2025disciplina3289_1231all" style="display:none;" class="i-scroll-wrapper"></div>
+								
+							        </div>
+                                    
+    	    						<div id="curso2_2025turma4SIR_2025disciplina4904_1991" class="i-apostilas-item i-lista-apostila-turma-on">
+	    							    <span onclick="javascript:fPasta(this.getElementsByTagName(&#39;img&#39;)[0],this.getElementsByTagName(&#39;img&#39;)[1],&#39;curso2_2025turma4SIR_2025disciplina4904_1991all&#39;,&#39;intCurso=2&amp;intCursoAno=2025&amp;strTurma=4SIR&amp;intTurmaAno=2025&amp;intCodDisciplina=4904&amp;intCodProfessor=1991&amp;intAno=2025&#39;,&#39;&#39;)" class="i-apostilas-label">
+                                            <div class="i-apostilas-label-column">
+                                                <img src="./mais.svg" width="9" height="9">
+                                            </div>
+                                            
+                                            <div class="i-apostilas-label-column">
+                                                <svg class="i-apostilas-label-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-folder"></use></svg>
+                                            </div>
+                                                  
+                                            <div class="i-apostilas-label-column">                                      
+                                                <span class="i-apostilas-label-title">
+                                                    Cybersecurity FOR DEV
+                                                </span>
+                                            
+                                                <span class="i-apostilas-label-subtitle i-text-on-white">
+                                                    Jaci Nunes Pereira
+                                                </span>
+                                            </div>
+	    							    </span>
+								
+								        <div id="curso2_2025turma4SIR_2025disciplina4904_1991all" style="display: none;" class="i-scroll-wrapper">
+
+<div id="curso2_2025turma4SIR_2025disciplina4904_1991arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;550G792G75FG7D6G671G64FG473G594G4A6G64FG473G6E8G6B5G693G71BG770G75FG6F9G74EG7B4G363G64FG4A6G4D9G451G550G30EG770G6A4G6C6G34&#39;,&#39;350G340G350G320G310G370G33&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Prova_CTF_Checkpoint3_FIAP.pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			2,5 Kb - 28/08/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4904_1991arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;8DCG89DG906G8C7G96FG7CBG9AEG8F1G7CBG41AG91BG96FG849G8F1G849G96FG984G95AG849G3C6G984G9D8G984G38&#39;,&#39;3EFG3DCG3B6G390G3B6G428G36&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                links_vm_2osemestre.txt
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			249 b - 05/08/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4904_1991arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;733G8AFG804G733G260G428G260G357G260G3B6G260G889G77FG817G77FG889G89CG876G77FG36AG850G76CG792G36&#39;,&#39;2E6G2D8G2AEG2BCG2F4G2D8G31&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                aula 8 - 2 semestre.pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			593,7 Kb - 02/08/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4904_1991arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;794G924G870G794G280G460G280G320G8ACG94CG794G8FCG8C0G384G5F0G5F0G604G334G384G280G3E8G280G8FCG7E4G884G7E4G8FCG910G8E8G7E4G398G8C0G7D0G7F8G37&#39;,&#39;424G410G3D4G3E8G438G3C0G37&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                aula 8 (owasp-LLM)- 2 semestre.pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			721,2 Kb - 02/08/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4904_1991arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;3E2G666G5BEG54EG532G674G5BEG63CG658G666G54EG5E8G39CG612G690G284G620G578G594G31&#39;,&#39;459G444G405G41AG459G46EG38&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Guia_virtualBox.pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			728,5 Kb - 02/08/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4904_1991arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;870G794G7A8G76CG7A8G8E8G924G910G7E4G76CG7F8G8ACG8E8G7BCG7E4G76CG7F8G8ACG8E8G884G398G8C0G7D0G7F8G37&#39;,&#39;3EFG3C9G415G3C9G402G43BG36&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                lab_brute_force_form.pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			348,8 Kb - 12/05/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4904_1991arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;5F6G586G658G612G578G612G532G3E2G3C6G498G532G460G452G48AG498G276G38EG498G4A6G38EG428G3FEG4ECG38EG3B8G452G284G620G578G594G31&#39;,&#39;424G3FCG438G3D4G3D4G438G37&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                metodo_GET_POST-ATUALIZADO.pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			1,6 Mb - 05/05/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4904_1991arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;627G672G6CCG6AEG681G5DCG6DBG5CDG5AFG681G591G6BDG6BDG618G2B2G690G5DCG5FAG32&#39;,&#39;2E6G2CAG2D8G2F4G2BCG2F4G31&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                introducao_ssh.pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			788,5 Kb - 22/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4904_1991arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;8DCG7F5G80AG7CBG984G95AG849G89DG906G7F5G8F1G849G906G984G91BG7CBG888G984G984G930G7CBG80AG7F5G96FG89DG81FG91BG3C6G930G834G85EG38&#39;,&#39;48EG462G44CG44CG478G4D0G39&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                lab_treinamento_http_basico.pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			2,5 Kb - 06/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4904_1991arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;3EDG465G4B0G2D0G2DFG2A3G483G4A1G3FCG2EEG2A3G4CEG40BG4DDG4B0G4A1G492G3FCG447G3FCG3CFG2B2G690G5DCG5FAG32&#39;,&#39;350G330G320G320G330G330G33&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                CKP01-MOD2-RESPONDIDA.pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			222,6 Kb - 06/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4904_1991arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;473G4FBG550G330G341G2FDG51DG53FG484G341G2FDG572G495G583G550G53FG52EG484G4D9G484G451G30EG770G6A4G6C6G34&#39;,&#39;3BAG396G384G384G384G3F0G35&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                CKP01-MOD1-RESPONDIDA.pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			286,6 Kb - 06/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4904_1991arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;51FG82AG89CG77FG82AG76CG77FG82AG76CG83DG260G83DG260G804G733G76CG83DG260G76CG83DG260G889G77FG876G8C2G7CBG76CG83DG876G36AG850G76CG792G36&#39;,&#39;3BAG396G360G360G3DEG402G35&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Entendendo o lado do servidor.pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			509,6 Kb - 23/03/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4904_1991arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;4DAG7BCG828G71AG7BCG708G71AG7BCG708G7CEG240G7CEG240G798G6D2G708G7CEG240G708G7CEG240G6F6G798G762G71AG7BCG828G71AG33CG7E0G708G72CG35&#39;,&#39;48EG462G420G420G4BAG478G39&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Entendendo o lado do cliente.pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			258,6 Kb - 23/03/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4904_1991arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;870G834G898G85CG76CG938G884G398G910G960G910G37&#39;,&#39;459G41AG498G483G444G41AG38&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                link_vm.txt
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			70 b - 14/03/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4904_1991arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/programas/login/alunos_2004/apostilas_2007/download.php?file=upload_fiap/alunos/apostilas/2.OVERVIEW%20WEB.pdf&amp;origem=asp" class="i-apostilas-link-title i-text-on-white" target="_blank">2.OVERVIEW WEB.pdf</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			1,4 Mb - 17/02/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4904_1991arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/programas/login/alunos_2004/apostilas_2007/download.php?file=upload_fiap/alunos/apostilas/1.%20O%20que%20%E9%20CyberSecurity.pdf&amp;origem=asp" class="i-apostilas-link-title i-text-on-white" target="_blank">1. O que é CyberSecurity.pdf</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			626,6 Kb - 10/02/2025
+            </span>
+        </span>
+	</span>
+</div>
+</div>
+								
+							        </div>
+                                    
+    	    						<div id="curso2_2025turma4SIR_2025disciplina2292_386" class="i-apostilas-item i-lista-apostila-turma-on">
+	    							    <span onclick="javascript:fPasta(this.getElementsByTagName(&#39;img&#39;)[0],this.getElementsByTagName(&#39;img&#39;)[1],&#39;curso2_2025turma4SIR_2025disciplina2292_386all&#39;,&#39;intCurso=2&amp;intCursoAno=2025&amp;strTurma=4SIR&amp;intTurmaAno=2025&amp;intCodDisciplina=2292&amp;intCodProfessor=386&amp;intAno=2025&#39;,&#39;&#39;)" class="i-apostilas-label">
+                                            <div class="i-apostilas-label-column">
+                                                <img src="./mais.svg" width="9" height="9">
+                                            </div>
+                                            
+                                            <div class="i-apostilas-label-column">
+                                                <svg class="i-apostilas-label-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-folder"></use></svg>
+                                            </div>
+                                                  
+                                            <div class="i-apostilas-label-column">                                      
+                                                <span class="i-apostilas-label-title">
+                                                    Desenvolvimento de Aplicações em Sistemas Distribuídos e Cloud Computing
+                                                </span>
+                                            
+                                                <span class="i-apostilas-label-subtitle i-text-on-white">
+                                                    Sérgio Ricardo Rota
+                                                </span>
+                                            </div>
+	    							    </span>
+								
+								        <div id="curso2_2025turma4SIR_2025disciplina2292_386all" style="display: none;" class="i-scroll-wrapper">
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;594G75FG72CG6B5G792GF02G74EG693G6F9G671G220G671G220G4A6G671G72CG6E8G671G220G2A8G495G7F8G6B5G792G693GFBDG693G6F9G75FG7A3G2B9G220G7D6G341G30EG3C9G30EG6A4G75FG693G34&#39;,&#39;48EG478G462G462G4D0G436G39&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Tolerância a Falha (Exercícios) v1.9.doc
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			108,5 Kb - 14/08/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/Toler%C3%A2ncia%20a%20Falha%20v1.9.ppt" target="_blank" class="i-apostilas-link-title i-text-on-white">Tolerância a Falha v1.9.ppt</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			2,7 Mb - 10/08/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/Java%20Transaction%20API%20(JTA)%20v1.7.zip" target="_blank" class="i-apostilas-link-title i-text-on-white">Java Transaction API (JTA) v1.7.zip</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			8,2 Mb - 10/08/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/Transa%C3%A7%C3%B5es%20e%20Controle%20de%20Concorr%C3%AAncia%20em%20Sistemas%20Distribu%C3%ADdos%20v1.9.ppt" target="_blank" class="i-apostilas-link-title i-text-on-white">Transações e Controle de Concorrência em Sistemas Distribuídos v1.9.ppt</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			2,3 Mb - 03/08/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/4SI_GS_2025_1_Turmas_Fevereiro(2).pdf" target="_blank" class="i-apostilas-link-title i-text-on-white">4SI_GS_2025_1_Turmas_Fevereiro(2).pdf</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			4,8 Mb - 27/05/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;4DAG870G71AG804G6F6G10AAG6F6G762G7CEG816G240G32AG240G5E8G804G6D2G6F6G786G762G7BCG73EG240G4C8G71AG84CG762G6F6G71AG816G6AEG4FEG492G4A4G492G5C4G522G5E8G58EG33CG7E0G708G72CG35&#39;,&#39;385G363G3C9G330G3B8G3C9G34&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Exercícios - Tracking Devices_GABARITO.pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			511,2 Kb - 25/05/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;40BG708G5EBG6AEG5CDGDE3G5CDG627G681G6BDG1E0G2A3G1E0G4ECG5EBG654G5EBG663G5EBG5DCG627G5CDG627G672G5AFG591G429G3CFG3DEG3CFG4CEG447G4ECG4A1G2B2G690G5DCG5FAG32&#39;,&#39;459G42FG4ADG3F0G498G405G38&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Exercícios - Telemedicina_GABARITO.pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			582,6 Kb - 25/05/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;51FG8E8G77FG876G759G1197G759G7CBG83DG889G260G357G260G4F9G83DG817G850G8AFG89CG733G1125G10D9G83DG260G77FG817G260G5CAG8AFG8C2G77FG817G70DG545G4D3G4E6G4D3G616G56BG63CG5DDG36AG850G76CG792G36&#39;,&#39;424G3FCG474G3C0G44CG3FCG37&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Exercícios - Computação em Nuvem_GABARITO.pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			263,3 Kb - 25/05/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;3EDG654G681G6DBG5DCG1E0G3EDG681G663G690G6DBG6CCG627G672G609G1E0G258G40BG708G5EBG6AEG5CDGDE3G5CDG627G681G6BDG267G1E0G6EAG2DFG2B2G30CG2B2G5DCG681G5CDG32&#39;,&#39;2E6G2CAG310G2A0G2D8G2CAG31&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Cloud Computing (Exercícios) v1.4.doc
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			258 Kb - 15/05/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/Exerc%C3%ADcios%20Speedup%20e%20Efici%C3%AAncia%20v1.8_GABARITO.ppt" target="_blank" class="i-apostilas-link-title i-text-on-white">Exercícios Speedup e Eficiência v1.8_GABARITO.ppt</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			327,5 Kb - 15/05/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;6BDG681G5CDG645G5EBG6CCG6BDG1E0G6EAG2DFG2B2G339G2B2G726G627G690G32&#39;,&#39;31BG2FDG339G2EEG348G31BG32&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                sockets v1.7.zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			6,6 Kb - 11/05/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/sockets%20v1.7.ppt" target="_blank" class="i-apostilas-link-title i-text-on-white">sockets v1.7.ppt</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			1,3 Mb - 11/05/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;3EDG681G663G6DBG672G627G5CDG5AFGD89GD4DG681G1E0G5EBG663G1E0G4DDG627G6BDG6CCG5EBG663G5AFG6BDG1E0G3FCG627G6BDG6CCG6AEG627G5BEG6DBGDE3G5DCG681G6BDG1E0G258G40BG708G5EBG6AEG5CDGDE3G5CDG627G681G6BDG267G1E0G6EAG2DFG2B2G339G2B2G5DCG681G5CDG32&#39;,&#39;48EG462G4BAG44CG4A4G4E6G39&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Comunicação em Sistemas Distribuídos (Exercícios) v1.7.doc
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			1,1 Mb - 11/05/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/Comunica%C3%A7%C3%A3o%20em%20Sistemas%20Distribu%C3%ADdos%20v1.7.ppt" target="_blank" class="i-apostilas-link-title i-text-on-white">Comunicação em Sistemas Distribuídos v1.7.ppt</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			2,2 Mb - 11/05/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;693G6E8G6B5G693G71BG220G770G75FG6F9G74EG7B4G220G363G64FG341G75FG583G6B5G73DG352G330G352G385G64FG451G792G781G7C5G6F9G7B4G6B5G7B4G7C5G792G671G7A3G220G484G6F9G7A3G7B4G792G6F9G682G7C5GFBDG6A4G671G7A3G30EG770G6A4G6C6G34&#39;,&#39;2E6G2CAG2E6G31EG31EG2F4G31&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                check point 3_1oSem2025_Arquiteturas Distribuídas.pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			387,5 Kb - 01/05/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/Exerc%C3%ADcios%20Speedup%20e%20Efici%C3%AAncia%20v1.8.ppt" target="_blank" class="i-apostilas-link-title i-text-on-white">Exercícios Speedup e Eficiência v1.8.ppt</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			194,5 Kb - 21/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/Arquiteturas%20Paralelas%20v2.0.ppt" target="_blank" class="i-apostilas-link-title i-text-on-white">Arquiteturas Paralelas v2.0.ppt</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			4,5 Mb - 21/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/Arquiteturas%20v1.8.ppt" target="_blank" class="i-apostilas-link-title i-text-on-white">Arquiteturas v1.8.ppt</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			2,6 Mb - 21/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/Cloud%20Computing%20(vis%C3%A3o%20t%C3%A9cnica)%20v1.8.ppt" target="_blank" class="i-apostilas-link-title i-text-on-white">Cloud Computing (visão técnica) v1.8.ppt</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			979,5 Kb - 21/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/Cloud%20Computing%20(vis%C3%A3o%20estrat%C3%A9gica)%20v1.7.ppt" target="_blank" class="i-apostilas-link-title i-text-on-white">Cloud Computing (visão estratégica) v1.7.ppt</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			693,5 Kb - 21/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/SamplePage.php" target="_blank" class="i-apostilas-link-title i-text-on-white">SamplePage.php</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			3,1 Kb - 13/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;555G723G6CFG2A0G41AG3F0G41AG459G2A0G3B1G2A0G63CG555G56AG2A0G41AG2A0G9AEG405G3C6G444G3C6G984G9D8G984G38&#39;,&#39;3EFG3C9G3C9G3EFG3DCG402G36&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                AWS 2025 - LAB 2 v1.4.txt
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			5,9 Kb - 13/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;38EG4C2G48AG1C0G2BCG2A0G2BCG2E6G1C0G276G1C0G428G38EG39CG1C0G2BCG1C0G674G2AEG284G2D8G284G578G612G56AG31&#39;,&#39;424G3FCG3FCG424G3FCG460G37&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                AWS 2025 - LAB 2 v1.4.doc
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			965,5 Kb - 13/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/AWS%202025%20-%20LAB%202%20v1.4.ppt" target="_blank" class="i-apostilas-link-title i-text-on-white">AWS 2025 - LAB 2 v1.4.ppt</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			5,8 Mb - 13/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;6CFG89DG906G81FG95AG91BG906G89DGA02G7F5G12F3G129FG91BG2A0G834G849G2A0G690G95AG91BG81FG849G96FG96FG91BG96FG2A0G594G89DG96FG984G95AG89DG80AG999G1371G834G91BG96FG2A0G348G5A9G9D8G849G95AG81FG1371G81FG89DG91BG96FG35DG2A0G9AEG41AG3C6G3F0G3C6G834G91BG81FG38&#39;,&#39;350G330G320G320G390G380G33&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Sincronização de Processos Distribuídos (Exercícios) v2.0.doc
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			113,5 Kb - 06/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/Sincroniza%C3%A7%C3%A3o%20de%20Processos%20Distribu%C3%ADdos%20v2.0.ppt" target="_blank" class="i-apostilas-link-title i-text-on-white">Sincronização de Processos Distribuídos v2.0.ppt</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			4,4 Mb - 06/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;5CDG618G5EBG5CDG645G1E0G690G681G627G672G6CCG1E0G2EEG591G2DFG681G4DDG5EBG663G2EEG2D0G2EEG31BG591G3EDG681G663G690G6DBG6CCG5AFGD89GD4DG681G1E0G5EBG663G1E0G429G6AEG5AFG5DCG5EBG1E0G5EBG1E0G5EBG663G1E0G492G6DBG6EAG5EBG663G2B2G690G5DCG5FAG32&#39;,&#39;48EG462G436G4E6G436G4BAG39&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                check point 2_1oSem2025_Computação em Grade e em Nuvem.pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			284,5 Kb - 03/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;3CFG519G4DDG1E0G2EEG2D0G2EEG31BG1E0G2A3G1E0G474G3CFG3DEG1E0G2DFG1E0G6EAG2DFG2B2G32AG2B2G6CCG708G6CCG32&#39;,&#39;350G330G300G300G360G370G33&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                AWS 2025 - LAB 1 v1.6.txt
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			3,2 Kb - 23/03/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;410G570G530G200G320G300G320G350G200G2D0G200G4C0G410G420G200G310G200G760G310G2E0G360G2E0G640G6F0G630G33&#39;,&#39;48EG462G420G420G48EG4E6G39&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                AWS 2025 - LAB 1 v1.6.doc
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			607,5 Kb - 23/03/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/AWS%202025%20-%20LAB%201%20v1.6.ppt" target="_blank" class="i-apostilas-link-title i-text-on-white">AWS 2025 - LAB 1 v1.6.ppt</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			5,1 Mb - 23/03/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/Computa%C3%A7%C3%A3o%20em%20Grade_Nuvem%20v1.1.ppt" target="_blank" class="i-apostilas-link-title i-text-on-white">Computação em Grade_Nuvem v1.1.ppt</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			1,7 Mb - 18/03/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;723G849G80AG2A0G6CFG849G95AG9AEG89DG81FG849G96FG2A0G9AEG405G3C6G46EG3C6GA02G89DG930G38&#39;,&#39;385G352G3A7G341G3C9G374G34&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Web Services v1.6.zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			1,7 Mb - 06/03/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/Servi%C3%A7os%20Web%20v1.6.ppt" target="_blank" class="i-apostilas-link-title i-text-on-white">Serviços Web v1.6.ppt</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			637 Kb - 06/03/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/programas/login/alunos_2004/apostilas_2007/download.php?file=upload_fiap/alunos/apostilas/Exce%E7%F5es%20v1.7.ppt&amp;origem=asp" class="i-apostilas-link-title i-text-on-white" target="_blank">Exceções v1.7.ppt</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			613 Kb - 24/02/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/programas/login/alunos_2004/apostilas_2007/download.php?file=upload_fiap/alunos/apostilas/JavaRMI_v2025.zip&amp;origem=asp" class="i-apostilas-link-title i-text-on-white" target="_blank">JavaRMI_v2025.zip</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			9,6 Kb - 24/02/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/programas/login/alunos_2004/apostilas_2007/download.php?file=upload_fiap/alunos/apostilas/Middleware%20-%20Java%20RMI%20v1.8.ppt&amp;origem=asp" class="i-apostilas-link-title i-text-on-white" target="_blank">Middleware - Java RMI v1.8.ppt</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			712 Kb - 24/02/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/programas/login/alunos_2004/apostilas_2007/download.php?file=upload_fiap/alunos/apostilas/Middleware%20v1.5.ppt&amp;origem=asp" class="i-apostilas-link-title i-text-on-white" target="_blank">Middleware v1.5.ppt</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			1,9 Mb - 08/02/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/programas/login/alunos_2004/apostilas_2007/download.php?file=upload_fiap/alunos/apostilas/Conceitos%20Gerais%20v1.9.ppt&amp;origem=asp" class="i-apostilas-link-title i-text-on-white" target="_blank">Conceitos Gerais v1.9.ppt</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			4,6 Mb - 08/02/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/programas/login/alunos_2004/apostilas_2007/download.php?file=upload_fiap/alunos/apostilas/Introdu%E7%E3o%20v1.9.ppt&amp;origem=asp" class="i-apostilas-link-title i-text-on-white" target="_blank">Introdução v1.9.ppt</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			1,9 Mb - 08/02/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina2292_386arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/programas/login/alunos_2004/apostilas_2007/download.php?file=upload_fiap/alunos/apostilas/Plano%20de%20Ensino%20SD-SI%20v1.6.ppt&amp;origem=asp" class="i-apostilas-link-title i-text-on-white" target="_blank">Plano de Ensino SD-SI v1.6.ppt</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			1,9 Mb - 08/02/2025
+            </span>
+        </span>
+	</span>
+</div>
+</div>
+								
+							        </div>
+                                    
+    	    						<div id="curso2_2025turma4SIR_2025disciplina4333_1006" class="i-apostilas-item i-lista-apostila-turma-on">
+	    							    <span onclick="javascript:fPasta(this.getElementsByTagName(&#39;img&#39;)[0],this.getElementsByTagName(&#39;img&#39;)[1],&#39;curso2_2025turma4SIR_2025disciplina4333_1006all&#39;,&#39;intCurso=2&amp;intCursoAno=2025&amp;strTurma=4SIR&amp;intTurmaAno=2025&amp;intCodDisciplina=4333&amp;intCodProfessor=1006&amp;intAno=2025&#39;,&#39;&#39;)" class="i-apostilas-label">
+                                            <div class="i-apostilas-label-column">
+                                                <img src="./menos.svg" width="9" height="9">
+                                            </div>
+                                            
+                                            <div class="i-apostilas-label-column">
+                                                <svg class="i-apostilas-label-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-folder"></use></svg>
+                                            </div>
+                                                  
+                                            <div class="i-apostilas-label-column">                                      
+                                                <span class="i-apostilas-label-title">
+                                                    Desenvolvimento Mobile iOS com Swift
+                                                </span>
+                                            
+                                                <span class="i-apostilas-label-subtitle i-text-on-white">
+                                                    Agesandro Scarpioni
+                                                </span>
+                                            </div>
+	    							    </span>
+								
+								        <div id="curso2_2025turma4SIR_2025disciplina4333_1006all" style="display: block;" class="i-scroll-wrapper">
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;51FG8E8G77FG876G759G1197G759G7CBG83DG260G63CG733G746G804G77FG260G77FG260G5CAG733G8C2G7CBG7A5G733G89CG7CBG83DG82AG36AG850G76CG792G36&#39;,&#39;424G410G410G44CG460G474G37&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Exercício Table e Navigation.pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			60,1 Kb - 25/08/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/Aula_12_2025_TableViewController_Swift_.pdf" target="_blank" class="i-apostilas-link-title i-text-on-white">Aula_12_2025_TableViewController_Swift_.pdf</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			4,2 Mb - 25/08/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/Aula_11_2025_TableView_Swift_.pdf" target="_blank" class="i-apostilas-link-title i-text-on-white">Aula_11_2025_TableView_Swift_.pdf</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			5,3 Mb - 25/08/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;564G960G7E4G884G8C0G870G8ACG3E8G280G690G794G7A8G870G7E4G6B8G834G7E4G94CG53CG8ACG898G910G8E8G8ACG870G7E4G8E8G398G988G834G8C0G37&#39;,&#39;385G374G363G3B8G363G3B8G34&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Exemplo2 TableViewControler.zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			37,2 Kb - 18/08/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;3C6G690G586G5F6G620G5E8G612G1C0G498G54EG55CG5E8G586G4B4G5BEG586G682G1C0G3D4G5BEG604G54EG5E8G5BEG6ACG54EG578G612G284G6ACG5BEG620G31&#39;,&#39;3EFG3DCG3C9G428G3C9G3C9G36&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Exemplo TableView Finalizado.zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			715,4 Kb - 18/08/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;564G960G7E4G884G8C0G870G8ACG280G690G794G7A8G870G7E4G6B8G834G7E4G94CG398G988G834G8C0G37&#39;,&#39;424G410G3E8G474G44CG3C0G37&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Exemplo TableView.zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			688 Kb - 11/08/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;492G83AG798G6D2G240G5E8G6D2G6E4G798G71AG240G522G7AAG6D2G73EG71AG7BCG816G32AG384G33CG894G762G7E0G35&#39;,&#39;31BG30CG2DFG348G31BG32AG32&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Aula Table Imagens-2.zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			650,5 Kb - 05/08/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;618G794G938G834G80CG794G910G834G8ACG898G280G564G960G7E4G8E8G7BCG834G7BCG834G8ACG398G988G834G8C0G37&#39;,&#39;2E6G2D8G2AEG302G2E6G31EG31&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Navigation Exercicio.zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			34,5 Kb - 04/08/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;492G5AFG6EAG5EBG609G5AFG672G5DCG681G40BG672G6CCG6AEG5EBG4ECG5EBG654G5AFG6BDG591G41AG627G672G5AFG654G627G726G5AFG5DCG681G2B2G726G627G690G32&#39;,&#39;2E6G2D8G2AEG302G2E6G2BCG31&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                NavegandoEntreTelas_Finalizado.zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			54,8 Kb - 04/08/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;6AEG5FAG7E0G798G7CEG6D2G708G816G240G58EG804G762G73EG762G7BCG6D2G762G816G240G32AG240G4FEG5D6G33CG894G762G7E0G35&#39;,&#39;350G340G300G300G340G360G33&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                _Uploads Originais - GS.zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			1,1 Mb - 09/06/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/4SI_GS_2025_1_Turmas_Fevereiro(1).pdf" target="_blank" class="i-apostilas-link-title i-text-on-white">4SI_GS_2025_1_Turmas_Fevereiro(1).pdf</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			4,8 Mb - 26/05/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;6AEG5FAG7E0G798G7CEG6D2G708G816G240G4B6G5A0G396G240G58EG804G762G73EG762G7BCG6D2G762G816G33CG894G762G7E0G35&#39;,&#39;2E6G2CAG31EG2A0G2E6G2CAG31&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                _Uploads CP3 Originais.zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			1,1 Mb - 24/05/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;492G5AFG6EAG5EBG609G5AFG672G5DCG681G40BG672G6CCG6AEG5EBG4ECG5EBG654G5AFG6BDG258G2DFG267G2B2G726G627G690G32&#39;,&#39;385G363G3A7G385G352G3C9G34&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                NavegandoEntreTelas(1).zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			35,3 Kb - 12/05/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;5C2G6E0G44CG2C0G5C2G98AG9CCG9CCG8AEG882G856G98AG2C0G95EG98AG898G8AEG948G98AG2C0G722G9A0G98AG9F8G8C4GA66G3F4GA7CG906G9A0G39&#39;,&#39;459G42FG483G444G46EG498G38&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                CP2 Correcao modelo Spotfy.zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			51,6 Kb - 12/05/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;430G500G320G200G430G6F0G720G720G650G630G610G6F0G200G6D0G6F0G640G650G6C0G6F0G200G4D0G6F0G740G6F0G720G690G730G740G610G2E0G7A0G690G700G33&#39;,&#39;385G363G3A7G374G396G3A7G34&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                CP2 Correcao modelo Motorista.zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			50,7 Kb - 12/05/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;70DG5DDG876G7CBG7A5G7CBG82AG733G7CBG889G260G4F9G5F0G3B6G260G357G260G3DCG629G56BG616G36AG90EG7CBG850G36&#39;,&#39;350G330G370G340G360G350G33&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                _Originais CP2 - 4SIR.zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			1,5 Mb - 12/05/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;5FAG522G546G522G5E8G240G5D6G85EG762G72CG828G33CG894G762G7E0G35&#39;,&#39;2E6G2CAG2F4G2BCG302G31EG31&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                UIKIT Swift.zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			33,4 Kb - 05/05/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/Aula_18_2025_Rest_Json_iOS_TableView_Swift.pdf" target="_blank" class="i-apostilas-link-title i-text-on-white">Aula_18_2025_Rest_Json_iOS_TableView_Swift.pdf</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			6,6 Mb - 29/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/Aula_17_2025_Rest_Json_iOS_Swift.pdf" target="_blank" class="i-apostilas-link-title i-text-on-white">Aula_17_2025_Rest_Json_iOS_Swift.pdf</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			7,9 Mb - 29/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;4D3G8AFG804G733G70DG3A3G402G70DG3B6G390G3B6G3EFG70DG675G77FG746G591G7CBG89CG662G7CBG77FG8D5G70DG629G8D5G7CBG792G89CG36AG850G76CG792G36&#39;,&#39;459G42FG459G46EG42FG42FG38&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Aula_16_2025_WebKitView_Swift.pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			3,3 Mb - 29/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/Aula_15_2025_MapKitView_Swift.pdf" target="_blank" class="i-apostilas-link-title i-text-on-white">Aula_15_2025_MapKitView_Swift.pdf</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			9,2 Mb - 29/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;451G7C5G72CG671G64FG341G374G64FG352G330G352G385G64FG451G770G770G64FG550G6B5G792G7A3G6F9G7A3G7B4G6B5G74EG693G6F9G671G64FG473G75FG792G6B5G484G671G7B4G671G64FG583G7E7G6F9G6C6G7B4G30EG770G6A4G6C6G34&#39;,&#39;3EFG3C9G3EFG402G3A3G43BG36&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Aula_14_2025_App_Persistencia_CoreData_Swift.pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			3,5 Mb - 29/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;492G83AG798G6D2G6AEG372G396G6AEG384G360G384G3BAG6AEG492G7E0G7E0G6AEG5A0G71AG804G816G762G816G828G71AG7BCG6F6G762G6D2G6AEG5E8G71AG798G6D2G6AEG5D6G85EG762G72CG828G33CG7E0G708G72CG35&#39;,&#39;2E6G2CAG2E6G2F4G2AEG2BCG31&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Aula_13_2025_App_Persistencia_Tela_Swift.pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			2,2 Mb - 29/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/Aula_10_2025_Part_2_Navigation_Controller_Swift.pdf" target="_blank" class="i-apostilas-link-title i-text-on-white">Aula_10_2025_Part_2_Navigation_Controller_Swift.pdf</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			9,3 Mb - 29/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;596GA0EG948G856G82AG436G420G82AG44CG420G44CG48EG82AG6E0G856G9CCG9F8G82AG436G82AG6B4G856GA24G906G8DAG856G9F8G906G98AG974G82AG5C2G98AG974G9F8G9CCG98AG948G948G8AEG9CCG82AG9E2GA3AG906G8C4G9F8G3F4G9A0G898G8C4G39&#39;,&#39;2E6G2CAG2E6G2E6G310G2D8G31&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Aula_10_2025_Part_1_Navigation_Controller_swift.pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			3,2 Mb - 29/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;4D3G8AFG804G733G70DG390G43BG70DG3B6G390G3B6G3EFG70DG4D3G8AFG89CG83DG260G5A4G733G8FBG83DG8AFG89CG36AG850G76CG792G36&#39;,&#39;31BG2FDG31BG31BG339G339G32&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Aula_09_2025_Auto Layout.pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			3,2 Mb - 29/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;38EG666G5E8G54EG532G2A0G310G39CG532G2BCG2A0G2BCG2E6G532G4A6G3FEG460G5BEG56AG5DAG586G63CG4B4G5BEG586G682G532G64AG682G5BEG594G658G284G620G578G594G31&#39;,&#39;350G330G350G350G370G300G33&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Aula_08B_2025_UIPickerView_swift.pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			991,1 Kb - 29/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/Aula_08_2025_UIKIT_e_Alertas_Swift.pdf" target="_blank" class="i-apostilas-link-title i-text-on-white">Aula_08_2025_UIKIT_e_Alertas_Swift.pdf</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			8,6 Mb - 29/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;47CG586G64AG658G54EG666G63CG54EG604G658G586G284G6ACG5BEG620G31&#39;,&#39;459G42FG42FG498G41AG42FG38&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Restaurante.zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			34,2 Kb - 14/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;495G7F8G6B5G73DG770G72CG75FG220G51DG5B6G473G2A8G352G2B9G30EG81AG6F9G770G34&#39;,&#39;424G3FCG3E8G438G3C0G410G37&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Exemplo MVC(2).zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			31,5 Kb - 07/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;53CG8ACG8E8G8E8G7E4G120CG11BCG8ACG280G884G8ACG7D0G7E4G870G8ACG280G564G938G7E4G898G910G8ACG398G988G834G8C0G37&#39;,&#39;2E6G2CAG2BCG2E6G31EG2CAG31&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Correção modelo Evento.zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			45,4 Kb - 07/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;4B6G7CEG804G804G71AG103EGFF6G7CEG240G56AG7CEG708G71AG798G7CEG240G56AG7CEG828G7CEG33CG894G762G7E0G35&#39;,&#39;2E6G2CAG2BCG2E6G31EG2A0G31&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Correção Modelo Moto.zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			45,1 Kb - 07/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;4F0G720G690G670G690G6E0G610G690G730G200G750G700G6C0G6F0G610G640G200G430G500G310G200G340G530G490G520G2E0G7A0G690G700G33&#39;,&#39;31BG2FDG2EEG31BG30CG357G32&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Originais upload CP1 4SIR.zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			1,1 Mb - 07/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;38EG666G5E8G54EG532G2A0G302G532G2BCG2A0G2BCG2E6G532G56AG5E8G54EG64AG64AG586G64AG532G436G4B4G3AAG532G48AG682G5BEG594G658G284G620G578G594G31&#39;,&#39;424G3FCG3D4G460G3D4G438G37&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Aula_07_2025_classes_MVC_Swift.pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			2,4 Mb - 03/04/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;4DAG870G71AG804G6F6G762G6F6G762G7CEG4ECG762G870G6D2G6F6G6D2G7CEG2D0G384G2E2G33CG894G762G7E0G35&#39;,&#39;3BAG396G360G396G384G3DEG35&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                ExercicioFixacao(2).zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			23,5 Kb - 24/03/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;4DAG870G71AG7AAG7E0G798G7CEG240G4B6G798G6D2G816G816G71AG240G6D2G83AG798G6D2G240G360G3CCG240G72CG762G7BCG6D2G798G762G894G6D2G708G6D2G33CG894G762G7E0G35&#39;,&#39;424G3E8G474G3D4G438G3D4G37&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Exemplo Classe aula 06 finalizada.zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			36,7 Kb - 17/03/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;4DAG870G71AG7AAG7E0G798G7CEG240G4B6G798G6D2G816G816G71AG240G492G83AG798G6D2G240G360G3BAG240G4ECG762G7BCG6D2G798G762G894G6D2G708G6D2G33CG894G762G7E0G35&#39;,&#39;3EFG3B6G43BG3A3G402G390G36&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Exemplo Classe Aula 05 Finalizada.zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			31,6 Kb - 17/03/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;492G83AG798G6D2G6AEG360G3CCG6AEG384G360G384G3BAG6AEG6F6G798G6D2G816G816G71AG816G6AEG7E0G804G7CEG828G7CEG6F6G7CEG798G7CEG816G6AEG5D6G85EG762G72CG828G2D0G372G2E2G33CG7E0G708G72CG35&#39;,&#39;3EFG3B6G428G3EFG3EFG402G36&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Aula_06_2025_classes_protocolos_Swift(1).pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			2 Mb - 13/03/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;40BG6BDG5CDG681G672G5DCG5EBG591G40BG708G627G5BEG5EBG2B2G726G627G690G32&#39;,&#39;424G3E8G44CG474G410G44CG37&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Esconde_Exibe.zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			30 Kb - 10/03/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;40BG708G5EBG663G690G654G681G1E0G3EDG654G5AFG6BDG6BDG5EBG1E0G30CG4DDG447G4CEG2B2G726G627G690G32&#39;,&#39;3BAG384G3DEG402G3A8G3CCG35&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Exemplo Classe 4SIR.zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			20,2 Kb - 10/03/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;410G750G6C0G610G5F0G300G350G5F0G320G300G320G350G5F0G630G6C0G610G730G730G650G730G5F0G6D0G650G740G6F0G640G6F0G730G5F0G530G770G690G660G740G5F0G5F0G2E0G700G640G660G33&#39;,&#39;31BG2EEG339G2DFG2DFG348G32&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Aula_05_2025_classes_metodos_Swift__.pdf
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			2,4 Mb - 06/03/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/updown/upload_fiap/alunos/apostilas/Aula_04_2025_classes_Atributos_swift_.pdf" target="_blank" class="i-apostilas-link-title i-text-on-white">Aula_04_2025_classes_Atributos_swift_.pdf</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			4,2 Mb - 06/03/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;51FG8E8G77FG817G850G804G83DG260G63CG733G746G804G77FG662G7CBG77FG8D5G2F8G3A3G30BG36AG90EG7CBG850G36&#39;,&#39;350G320G350G360G370G370G33&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Exemplo TableView(1).zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			687 Kb - 19/02/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/programas/login/alunos_2004/apostilas_2007/download.php?file=upload_fiap/alunos/apostilas/MyPlayground_Swift_2025_.playground.zip&amp;origem=asp" class="i-apostilas-link-title i-text-on-white" target="_blank">MyPlayground_Swift_2025_.playground.zip</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			38,9 Kb - 19/02/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="fDownload(&#39;651G849G999G96FG2A0G594G7F5G834G91BG96FG348G405G35DG3C6GA02G89DG930G38&#39;,&#39;424G3E8G424G3E8G44CG438G37&#39;);" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                Meus Dados(1).zip
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			421,7 Kb - 17/02/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/programas/login/alunos_2004/apostilas_2007/download.php?file=upload_fiap/alunos/apostilas/Aula_00_2025_Introducao_Swift_iOS_%281%29.pdf&amp;origem=asp" class="i-apostilas-link-title i-text-on-white" target="_blank">Aula_00_2025_Introducao_Swift_iOS_(1).pdf</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			9,8 Mb - 17/02/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/programas/login/alunos_2004/apostilas_2007/download.php?file=upload_fiap/alunos/apostilas/Aula_03_2025_Exercicio_esconde_exibe_Swift.pdf&amp;origem=asp" class="i-apostilas-link-title i-text-on-white" target="_blank">Aula_03_2025_Exercicio_esconde_exibe_Swift.pdf</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			4,8 Mb - 13/02/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/programas/login/alunos_2004/apostilas_2007/download.php?file=upload_fiap/alunos/apostilas/Imagens_para_aula02.zip&amp;origem=asp" class="i-apostilas-link-title i-text-on-white" target="_blank">Imagens_para_aula02.zip</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			8,5 Mb - 13/02/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/programas/login/alunos_2004/apostilas_2007/download.php?file=upload_fiap/alunos/apostilas/Aula_02_2025_IBAction_IBOutlet_Icon_swift.pdf&amp;origem=asp" class="i-apostilas-link-title i-text-on-white" target="_blank">Aula_02_2025_IBAction_IBOutlet_Icon_swift.pdf</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			17,4 Mb - 13/02/2025
+            </span>
+        </span>
+	</span>
+</div>
+
+<div id="curso2_2025turma4SIR_2025disciplina4333_1006arquivo" class="i-apostilas-subitem i-lista-apostilas-on">
+	<span onclick="" class="i-apostilas-link is-new">
+        <span class="i-apostilas-link-column i-apostilas-icon-on">
+		    <svg class="i-apostilas-link-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-file"></use></svg>
+        </span>
+            
+        <span class="i-apostilas-link-column">
+            <span class="i-apostilas-link-title i-text-on-white">
+                <a href="https://on1.fiap.com.br/programas/login/alunos_2004/apostilas_2007/download.php?file=upload_fiap/alunos/apostilas/Aula_01_2025_Sintaxe_Swift.pdf&amp;origem=asp" class="i-apostilas-link-title i-text-on-white" target="_blank">Aula_01_2025_Sintaxe_Swift.pdf</a>
+            </span>
+
+            <span class="i-apostilas-link-subtitle i-text-on-white">
+    			740,7 Kb - 13/02/2025
+            </span>
+        </span>
+	</span>
+</div>
+</div>
+								
+							        </div>
+                                    
+    	    						<div id="curso2_2025turma4SIR_2025disciplina2798_2381" class="i-apostilas-item i-lista-apostila-turma-on">
+	    							    <span onclick="javascript:fPasta(this.getElementsByTagName(&#39;img&#39;)[0],this.getElementsByTagName(&#39;img&#39;)[1],&#39;curso2_2025turma4SIR_2025disciplina2798_2381all&#39;,&#39;intCurso=2&amp;intCursoAno=2025&amp;strTurma=4SIR&amp;intTurmaAno=2025&amp;intCodDisciplina=2798&amp;intCodProfessor=2381&amp;intAno=2025&#39;,&#39;&#39;)" class="i-apostilas-label">
+                                            <div class="i-apostilas-label-column">
+                                                <img src="./mais.svg" width="9" height="9">
+                                            </div>
+                                            
+                                            <div class="i-apostilas-label-column">
+                                                <svg class="i-apostilas-label-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-folder"></use></svg>
+                                            </div>
+                                                  
+                                            <div class="i-apostilas-label-column">                                      
+                                                <span class="i-apostilas-label-title">
+                                                    Enterprise Analytics and Data Warehousing
+                                                </span>
+                                            
+                                                <span class="i-apostilas-label-subtitle i-text-on-white">
+                                                    Fabiano José Cury Marques
+                                                </span>
+                                            </div>
+	    							    </span>
+								
+								        <div id="curso2_2025turma4SIR_2025disciplina2798_2381all" style="display:none;" class="i-scroll-wrapper"></div>
+								
+							        </div>
+                                    
+    	    						<div id="curso2_2025turma4SIR_2025disciplina448_212" class="i-apostilas-item i-lista-apostila-turma-on">
+	    							    <span onclick="javascript:fPasta(this.getElementsByTagName(&#39;img&#39;)[0],this.getElementsByTagName(&#39;img&#39;)[1],&#39;curso2_2025turma4SIR_2025disciplina448_212all&#39;,&#39;intCurso=2&amp;intCursoAno=2025&amp;strTurma=4SIR&amp;intTurmaAno=2025&amp;intCodDisciplina=448&amp;intCodProfessor=212&amp;intAno=2025&#39;,&#39;&#39;)" class="i-apostilas-label">
+                                            <div class="i-apostilas-label-column">
+                                                <img src="./mais.svg" width="9" height="9">
+                                            </div>
+                                            
+                                            <div class="i-apostilas-label-column">
+                                                <svg class="i-apostilas-label-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-folder"></use></svg>
+                                            </div>
+                                                  
+                                            <div class="i-apostilas-label-column">                                      
+                                                <span class="i-apostilas-label-title">
+                                                    Estágio Supervisionado
+                                                </span>
+                                            
+                                                <span class="i-apostilas-label-subtitle i-text-on-white">
+                                                    
+                                                </span>
+                                            </div>
+	    							    </span>
+								
+								        <div id="curso2_2025turma4SIR_2025disciplina448_212all" style="display:none;" class="i-scroll-wrapper"></div>
+								
+							        </div>
+                                    
+    	    						<div id="curso2_2025turma4SIR_2025disciplina3528_212" class="i-apostilas-item i-lista-apostila-turma-on">
+	    							    <span onclick="javascript:fPasta(this.getElementsByTagName(&#39;img&#39;)[0],this.getElementsByTagName(&#39;img&#39;)[1],&#39;curso2_2025turma4SIR_2025disciplina3528_212all&#39;,&#39;intCurso=2&amp;intCursoAno=2025&amp;strTurma=4SIR&amp;intTurmaAno=2025&amp;intCodDisciplina=3528&amp;intCodProfessor=212&amp;intAno=2025&#39;,&#39;&#39;)" class="i-apostilas-label">
+                                            <div class="i-apostilas-label-column">
+                                                <img src="./mais.svg" width="9" height="9">
+                                            </div>
+                                            
+                                            <div class="i-apostilas-label-column">
+                                                <svg class="i-apostilas-label-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-folder"></use></svg>
+                                            </div>
+                                                  
+                                            <div class="i-apostilas-label-column">                                      
+                                                <span class="i-apostilas-label-title">
+                                                    Nano Courses
+                                                </span>
+                                            
+                                                <span class="i-apostilas-label-subtitle i-text-on-white">
+                                                    
+                                                </span>
+                                            </div>
+	    							    </span>
+								
+								        <div id="curso2_2025turma4SIR_2025disciplina3528_212all" style="display:none;" class="i-scroll-wrapper"></div>
+								
+							        </div>
+                                    
+    	    						<div id="curso2_2025turma4SIR_2025disciplina441_212" class="i-apostilas-item i-lista-apostila-turma-on">
+	    							    <span onclick="javascript:fPasta(this.getElementsByTagName(&#39;img&#39;)[0],this.getElementsByTagName(&#39;img&#39;)[1],&#39;curso2_2025turma4SIR_2025disciplina441_212all&#39;,&#39;intCurso=2&amp;intCursoAno=2025&amp;strTurma=4SIR&amp;intTurmaAno=2025&amp;intCodDisciplina=441&amp;intCodProfessor=212&amp;intAno=2025&#39;,&#39;&#39;)" class="i-apostilas-label">
+                                            <div class="i-apostilas-label-column">
+                                                <img src="./mais.svg" width="9" height="9">
+                                            </div>
+                                            
+                                            <div class="i-apostilas-label-column">
+                                                <svg class="i-apostilas-label-icon" viewBox="0 0 512 512"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="/dist/desktop/svg/sprites.svg#icon-apostilas-folder"></use></svg>
+                                            </div>
+                                                  
+                                            <div class="i-apostilas-label-column">                                      
+                                                <span class="i-apostilas-label-title">
+                                                    Trabalho de Conclusão de Curso
+                                                </span>
+                                            
+                                                <span class="i-apostilas-label-subtitle i-text-on-white">
+                                                    
+                                                </span>
+                                            </div>
+	    							    </span>
+								
+								        <div id="curso2_2025turma4SIR_2025disciplina441_212all" style="display:none;" class="i-scroll-wrapper"></div>
+								
+							        </div>
+                                    
+						</div>
+				    </div>
+					
+                    
+		</div>
+	</div>
+        </div>
+    </div>
+
+	    
+                <div class="i-content-group">
+                    <div id="apostila2024"></div>
+                </div>
+			    
+                <div class="i-content-group">
+                    <div id="apostila2023"></div>
+                </div>
+			    
+                <div class="i-content-group">
+                    <div id="apostila2022"></div>
+                </div>
+			    </div>
+
+			<div class="i-footer-voltar">
+				<a href="javascript:void(0);" onclick="voltar()" class="i-link-voltar-bottom btn-voltar-principal-bottom">
+					<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 38 28" class="link-voltar-icon">
+						<polygon points="14,28 15.5,27.5 3,15 38,15 38,13 3,13 15.5,0.5 14,0 0,14 "></polygon>
+					</svg>
+				</a>
+			</div>
+		
+    </div>
+
+	<script>
+		function voltar() {
+			var destino = "https://on.fiap.com.br/local/salavirtual/conteudo-digital.php";
+			
+				window.top.location.href = destino;
+			
+		}
+	</script>
+    <script src="./jquery.min.js.download"></script>
+    <script src="./jquery-ui-1.10.3.custom.min.js.download"></script>
+    <script src="./Master.min.js.download"></script>
+    <script src="./padrao.js.download"></script>
+
+
+
+</div>
+
+<script>
+    document.getElementById('apostila2025').innerHTML = '<div class="i-content-loading"><img src="/dist/desktop/svg/loading.svg"></div>';
+	
+    flx('./login/alunos_2004/apostilas_2007/_estrutura.asp', 'ano=2025');
+</script>
+</body></html>

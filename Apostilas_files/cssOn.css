@@ -1,0 +1,338 @@
+@charset "utf-8";
+
+.i-title-pink-on {
+    color: #E91C5D !important;
+}
+
+.i-bg2-pink-on td {
+    background: #E91C5D !important;
+	text-align: center;
+}
+
+.i-text-on-white {
+    color: #fff !important;
+}
+
+.i-margin-20-left-on ol {
+	margin-left: 20px;
+}
+
+.i-header {
+	margin-top: 50px !important;
+}
+
+.i-table-calendario-pos {
+    border: none !important;
+	background: none !important;
+}
+
+.i-bg-table-on td, .i-table-calendario-pos  td {
+	background-color: #222 !important;
+	border: none !important;
+}
+
+.i-apostilas-label:hover, .text-bg-none-on, .i-content-nav {
+	background: none !important;
+}
+
+.i-bg-pink-on td {
+    background-color: #E91C5D !important;
+	text-align: center;
+}
+
+.i-table-calendario-pos td {
+    background-color: #222 !important;
+    padding: 10px;
+}
+
+.formulario:hover, .i-calendario-info-select {
+    box-shadow: 0 5px 10px -5px #E91C5D !important;
+    border-bottom: 1px solid #E91C5D !important;
+}
+
+.i-trabalhos-item:hover .i-trabalhos-date {
+	background: #E91C5D !important;   
+	color: #FFF  !important;        
+	border-color: #FFF  !important;     
+}
+
+.i-form-input {
+	border-width: 1px !important;
+}
+
+.i-boletim-footer {
+	background: transparent !important;
+}
+
+.i-boletim-footer p, .i-trabalhos-date.is-changed:after, .i-trabalhos-item:hover .i-trabalhos-title {
+	color: #fff !important;
+}
+
+.btn-enviar-servicos-online {
+    background-image: none !important;
+}
+
+.bot {
+	background: #E91C5D !important;
+    border: 2px solid #E91C5D !important;
+    color: #FFF !important;
+    cursor: pointer !important;
+    display: inline-block !important;
+    font: 11px 'Gotham HTF Bold' !important;
+    letter-spacing: 1px !important;
+    padding: 10px 15px !important;
+    text-transform: uppercase !important;
+    transition: background .4s, border-color .4s, color .4s !important;
+    vertical-align: top !important;
+	height: unset !important;
+}
+
+.bot:hover {
+	background: #bf1349;
+    border-color: #bf1349;
+}
+
+.i-form-btn-secondary:hover {
+	background: #E91C5D !important;
+	color: #fff !important;
+	text-shadow: none !important;
+	/* Se não tiver como important, as propriedades não vão ser aplicadas */
+}
+
+.formulario, .i-calendario-info-select {
+    background: none !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    border-style: solid !important;
+	border-width: 1px !important;
+    font: 14px / 24px 'Gotham HTF Book' !important;
+    height: 40px !important;
+    outline: none !important;
+    padding: 0 15px !important;
+    margin-bottom: 10px;
+}
+
+
+.i-select {
+	border-width: 0 0 1px 0 !important;
+}
+
+select option {
+    color: black;
+}
+
+.i-trabalhos-column span {
+    color: #fff;
+    background: none;
+}
+
+.table-orientacoes {
+	background: transparent !important;
+    border: unset !important;
+}
+
+input[type="checkbox"]:checked, input[type="radio"]:checked {
+	accent-color: #E91C5D;
+}
+
+.i-form-modal, .i-form-modal .i-form-checkbox-bullet {
+	border-color: #bf1349 !important;
+}
+
+.modal-listar-solicitacoes {
+    color: #E91C5D;
+    font: 20px 'Gotham HTF Thin' !important;
+    margin: 15px;
+    padding: 10px 0;
+    text-transform: uppercase;
+}
+
+.btn-fechar-solicitacoes{
+	cursor:pointer;
+	color:#E91C5D;
+}
+
+.table-listar-solicitacoes tbody tr:hover, .btn-fechar-solicitacoes:hover {
+	background: #E91C5D;
+    color: #fff;
+    cursor: pointer;
+}
+
+.td-listar-solicitacoes {
+	padding: 10px; 
+	margin-bottom: 20px;
+}
+
+/*
+/ Responsividade
+*/
+
+/*Telas médias*/
+@media (max-width: 768px) {
+
+	.limite-tabela {
+		max-width: 350px !important;
+		width: 100% !important;
+	}
+
+	.i-modal-cadastro-solicitacao,
+	.i-modal-cadastro-solicitacao table,
+	.i-modal-cadastro-solicitacao select {
+		width: 100% !important;
+		max-width: 100% !important;
+	}
+	
+	.i-lista-apostilas-on, .i-lista-apostila-turma-on {
+		margin: 10px !important;
+	}
+
+	.i-apostilas-icon-on {
+		display: none;
+	}
+	
+	.i-content-pages-link {
+		width: 160px;
+		box-sizing: border-box;
+		text-decoration: none;
+	}
+
+	.i-content-pages {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 15px;
+	}
+	
+	.i-content-table {
+		display: block;
+	}
+	
+	.i-content-pages-4 .i-content-pages-link, .i-content-pages-3 .i-content-pages-link {
+		width: 160px;
+	}
+	
+	.i-info-trabalho-group-on, .i-btn-entrega-trabalho-on, .i-info-trabalho-group-on td {
+		display: flex;
+		flex-direction: column;
+		gap: 25px;
+	}
+	
+	.i-campos-info-trabalho-50-on {
+		width: 50% !important;
+	}
+	
+	.i-campos-info-trabalho-75-on {
+		width: 75% !important;
+	}
+
+	.i-campos-info-trabalho-100-on {
+		width: 100% !important;
+	}
+	
+	.i-campos-info-trabalho-10-on {
+		width: 10% !important;
+	}
+	
+	.i-baseline {
+		align-items: baseline !important;
+	}
+	
+	.i-title-info-trabalho-on {
+		min-height: 80px;
+	}
+	
+	.i-form-radios {
+		display: flex;
+		flex-direction: column;
+		gap: 15px;
+	}
+	
+	.i-form-radio:not(:first-child) {
+		margin-left: 0 !important;
+	}
+	
+	.i-btn-centralizado-on {
+		display: flex;
+		justify-content: center;
+		margin-top: 40px;
+	}
+	
+	.i-btn-integrante-trabalho-on {
+		width: unset !important;
+	}
+	
+	.i-btn-entrega-trabalho-on {
+		align-items: center;
+	}
+
+	.btn-finalizar-orientacao {
+		margin-left: 20px;
+	}
+	
+	.margin-bottom-15-mobile {
+		margin-bottom: 15px;
+	}
+	
+
+	.d-flex-align-center {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+	
+	.padding-none {
+		padding: none;
+	}
+	
+	.d-flex-gap-row {
+		display: flex;
+		gap: 20px;
+	}
+	
+	.d-flex {
+		display: flex;
+		align-items: center;
+	}
+	
+	.i-link-voltar {
+		margin-left: 0px;
+	}
+	
+	.i-link-voltar-bottom {
+		left: 0;
+	}
+}
+
+/*Telas pequenas*/
+@media (max-width: 360px) {
+    .i-boletim-modal {
+        max-height: 450px;
+    }
+
+    .i-boletim-title {
+        font: 18px 'Gotham HTF Thin';
+    }
+
+    .i-boletim-info {
+        width: 280px !important;
+    }
+	
+	.i-pesquisa-biblioteca {
+		width: 350px;
+	}
+
+	.limite-tabela {
+		max-width: 300px !important;
+		width: 100% !important;
+	}
+}
+
+/*Responsividade na horizontal*/
+@media (max-width: 760px) and (orientation: landscape) {
+    .i-boletim-modal {
+        max-height: 300px;
+    }
+
+    .i-boletim-modal-table {
+        display: table;
+    }
+}
